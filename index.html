@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>s4nid oder copy & paste - Das Quiz</title>
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Import --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom gradient text animation */
+        @keyframes gradient-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .animated-gradient {
+            background-size: 200% 200%;
+            background-image: linear-gradient(
+                -45deg,
+                #8a2be2, /* Blue-Violet */
+                #ff1493, /* Deep Pink */
+                #ffa500, /* Orange */
+                #40e0d0  /* Turquoise */
+            );
+            animation: gradient-flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Main Content Container --><div class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+
+        <!-- Main Heading --><h1 class="text-4xl sm:text-5xl md:text-7xl font-black mb-4 text-transparent bg-clip-text animated-gradient">
+            s4nid<br>oder<br>copy & paste
+        </h1>
+
+        <!-- Subtitle --><p class="text-xl md:text-3xl text-gray-300 mb-12 font-light">
+            kennt ihn wirklich oder hofft ihr es ist immer copy paste
+        </p>
+
+        <!-- Countdown Timer --><div id="countdown-container" class="flex space-x-3 sm:space-x-6 mb-12">
+            <!-- Days --><div class="flex flex-col items-center justify-center bg-gray-800/50 backdrop-blur-sm p-4 sm:p-6 rounded-2xl w-20 h-20 sm:w-28 sm:h-28 shadow-lg border border-gray-700">
+                <span id="days" class="text-3xl sm:text-5xl font-bold text-purple-300">00</span>
+                <span class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest">Tage</span>
+            </div>
+            <!-- Hours --><div class="flex flex-col items-center justify-center bg-gray-800/50 backdrop-blur-sm p-4 sm:p-6 rounded-2xl w-20 h-20 sm:w-28 sm:h-28 shadow-lg border border-gray-700">
+                <span id="hours" class="text-3xl sm:text-5xl font-bold text-pink-300">00</span>
+                <span class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest">Stunden</span>
+            </div>
+            <!-- Minutes --><div class="flex flex-col items-center justify-center bg-gray-800/50 backdrop-blur-sm p-4 sm:p-6 rounded-2xl w-20 h-20 sm:w-28 sm:h-28 shadow-lg border border-gray-700">
+                <span id="minutes" class="text-3xl sm:text-5xl font-bold text-orange-300">00</span>
+                <span class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest">Minuten</span>
+            </div>
+            <!-- Seconds --><div class="flex flex-col items-center justify-center bg-gray-800/50 backdrop-blur-sm p-4 sm:p-6 rounded-2xl w-20 h-20 sm:w-28 sm:h-28 shadow-lg border border-gray-700">
+                <span id="seconds" class="text-3xl sm:text-5xl font-bold text-teal-300">00</span>
+                <span class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest">Sekunden</span>
+            </div>
+        </div>
+        
+        <!-- Message shown when timer ends (This will now be the initial call to action) --><div id="live-message" class="hidden">
+            <h2 class="text-2xl sm:text-3xl font-bold text-teal-400 mb-4">Das Quiz ist jetzt live!</h2>
+            <button class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-8 text-base sm:py-4 sm:px-10 sm:text-lg rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                Jetzt teilnehmen!
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Footer --><footer class="absolute bottom-6 w-full text-center text-gray-600 text-sm">
+        &copy; 2025 Dein Quiz-Team. Alle Rechte vorbehalten.
+    </footer>
+
+    <script>
+      (function() {
+        // --- Countdown Timer Logic ---
+
+        // Set the date we're counting down to
+        // Set to midnight at the end of today (October 24, 2025)
+        const countDownDate = new Date('2025-10-25T00:00:00').getTime();
+
+        // Get elements
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownContainer = document.getElementById('countdown-container');
+        // Removed quizButton as it's no longer present in the HTML
+        const liveMessage = document.getElementById('live-message');
+
+        // Update the count down every 1 second
+        const x = setInterval(function() {
+
+            // Get today's date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Helper function to format numbers (e.g., 9 -> 09)
+            const format = (num) => num < 10 ? '0' + num : num;
+
+            // Display the result in the elements
+            daysEl.innerHTML = format(days);
+            hoursEl.innerHTML = format(hours);
+            minutesEl.innerHTML = format(minutes);
+            secondsEl.innerHTML = format(seconds);
+
+            // If the count down is finished, show the live message
+            if (distance < 0) {
+                clearInterval(x);
+                countdownContainer.classList.add('hidden');
+                // Removed quizButton.classList.add('hidden');
+                liveMessage.classList.remove('hidden');
+            }
+        }, 1000);
+      })(); // End of IIFE
+    </script>
+
+</body>
+</html>
+
+
 
